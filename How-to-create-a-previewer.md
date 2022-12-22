@@ -5,6 +5,9 @@ Previewers can be created in any language - they just have to be a webapp that c
 * Does it need a URL to the data or just the bytes from the file?
 With this information, here are the steps:
 
+### Where to put new previewers
+New previewers should go in the "betatest" directory.
+
 ### HTML file creation
 Start from a simple example such as the Audio Previewer's [HTML file](https://github.com/QualitativeDataRepository/dataverse-previewers/blob/master/previewers/AudioPreview.html).
 In this template, you simply need to 
