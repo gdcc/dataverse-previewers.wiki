@@ -24,7 +24,7 @@ With the additions show below, this should also support s3 direct uploads:
              "AllowedOrigins":["*"],
              "AllowedHeaders":["x-requested-with"],
              "AllowedMethods":["GET", "PUT"],
-             "ExposeHeaders": ["ETag"]
+             "ExposeHeaders": ["ETag", "Accept-Ranges", "Content-Encoding", "Content-Range"]
            }
           ]
  }
