@@ -7,8 +7,9 @@ where cors.json contains something like:
    "CORSRules": [
            {
              "AllowedOrigins":["*"],
-             "AllowedHeaders":["x-requested-with"],
-             "AllowedMethods":["GET"]
+             "AllowedHeaders":["x-requested-with", "Range"],
+             "AllowedMethods":["GET"],
+             "ExposeHeaders": ["Accept-Ranges", "Content-Encoding", "Content-Range"]
            }
           ]
  }
@@ -22,7 +23,7 @@ With the additions show below, this should also support s3 direct uploads:
    "CORSRules": [
            {
              "AllowedOrigins":["*"],
-             "AllowedHeaders":["x-requested-with"],
+             "AllowedHeaders":["x-requested-with", "x-amz-tagging", "Range"],
              "AllowedMethods":["GET", "PUT"],
              "ExposeHeaders": ["ETag", "Accept-Ranges", "Content-Encoding", "Content-Range"]
            }
@@ -33,7 +34,7 @@ With the additions show below, this should also support s3 direct uploads:
 
 ## If you are interested in restricting the AllowedOrigins and AllowedHeaders:
 
-Allowing the "x-requested-with" header is required and the above example is the most restrictive that works for most Previewers. Adding "x-amz-tagging" as an allowed header is required to support direct upload and "Range" is required to allow range requests for download as used in the Zip Previewer, along with additional Exposed Headers ("Accept-Ranges", "Content-Range", "Content-Encoding"). (You may have, or may see examples where, AllowedHeaders are set to "*"  - that can be constrained to just the "x-requested-with" header without affecting the previewers or direct upload). The jQuery Ajax queries used in some previewers to retrieve the data will fail if this header is not allowed.
+Allowing the "x-requested-with" header is required and the above example is the most restrictive that works for most Previewers. (The jQuery Ajax queries used in some previewers to retrieve the data will fail if this header is not allowed.) Adding "x-amz-tagging" as an allowed header is required to support direct upload and "Range" is required to allow range requests for download as used in the Zip Previewer, along with additional Exposed Headers ("Accept-Ranges", "Content-Range", "Content-Encoding"). 
 
 Changing the AllowedOrigins from '*', allowing all servers to make Cross-Origin-Requests is more complex, and, as far as I know, will require you to host the previewers yourself (potentially in your own github/github.io repository): Nominally, one can specify a list of servers that should be allowed to make requests and, with the previewers hosted at https://globaldataversecommunityconsoritum.github.io, it would at first seem like using this host in AllowedOrigins would be sufficient. However, the are further restrictions related to the Content-Security-Policy standard that prevent Jquery from making ajax requests that include the Origin header that would allow the S3 server to match against the AllowedHeaders (actually Origin: null is sent).
 
@@ -57,8 +58,9 @@ With that change, or with the same header being set by the server, the CORS poli
   "CORSRules": [
           {
             "AllowedOrigins":["https://yourpreviewerserver.example.com"],
-            "AllowedHeaders":["x-requested-with"],
-            "AllowedMethods":["GET"]
+            "AllowedHeaders":["x-requested-with", "Range"],
+            "AllowedMethods":["GET"],
+            "ExposeHeaders": ["Accept-Ranges", "Content-Encoding", "Content-Range"]
           }
          ]
 }
